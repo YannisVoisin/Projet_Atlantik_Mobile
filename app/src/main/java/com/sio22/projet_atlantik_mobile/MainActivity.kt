@@ -15,6 +15,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.sio22.projet_atlantik_mobile.ui.theme.Projet_Atlantik_MobileTheme
 import androidx.compose.material3.Surface
 import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.compose.composable
+import com.sio22.projet_atlantik_mobile.ecrans.EcranAccueil
+import com.sio22.projet_atlantik_mobile.ecrans.EcranReservations
+import com.sio22.projet_atlantik_mobile.navigation.Destination
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -31,7 +36,15 @@ class MainActivity : ComponentActivity() {
                         navController = navController,
                         startDestination = Destination.Accueil.route
                     ){
-
+                        composable(Destination.Accueil.route) { // Début bloc route : Écran d'accueil
+                            EcranAccueil(
+                                versReservations = { navController.navigate(Destination.reservations.route) },
+                            )
+                        }
+                        composable(Destination.reservations.route) { // Début bloc route : Écran d'accueil
+                            EcranReservations(
+                            )
+                        }
                     }
                 }
             }
