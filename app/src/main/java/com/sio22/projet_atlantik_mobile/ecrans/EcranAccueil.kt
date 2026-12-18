@@ -8,13 +8,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun EcranAccueil(versReservations: () -> Unit) {
+fun EcranAccueil(versReservations: () -> Unit, versConnexion: () -> Unit) {
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(text = "Bienvenue sur Atlantik", style = MaterialTheme.typography.headlineMedium)
+        Spacer(modifier = Modifier.height(24.dp))
+        Button(onClick = versConnexion, modifier = Modifier.fillMaxWidth()) {
+            Text(text = "Se connecter")
+        }
         Spacer(modifier = Modifier.height(24.dp))
         Button(onClick = versReservations, modifier = Modifier.fillMaxWidth()) {
             Text(text = "Voir la liste de mes Traversées")

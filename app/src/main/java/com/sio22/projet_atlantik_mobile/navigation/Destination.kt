@@ -9,4 +9,5 @@ sealed class Destination(val route: String) {
 
     object Liste : Destination("liste")
     object Ajout : Destination("ajout")
+    object Connexion : Destination("connexion")
 }
